@@ -115,7 +115,9 @@ function New-PortalHeaders {
         "X-EMG-API-Key" = $ApiKey
     }
     if (-not [string]::IsNullOrEmpty($HmacSecret)) {
-        $headers["X-EMG-Signature"] = Get-HmacSha256Hex -Secret $HmacSecret -Payload $BodyText
+        $sigPayload = if ([string]::IsNullOrEmpty($BodyText)) { "{}" } else { $BodyText }
+        $headers["X-EMG-Signature"] = Get-HmacSha256Hex -Secret $HmacSecret -Payload $sigPayload
+        $headers["X-EMG-Timestamp"] = [Math]::Floor(([DateTimeOffset]::UtcNow).ToUnixTimeSeconds()).ToString()
     }
     return $headers
 }

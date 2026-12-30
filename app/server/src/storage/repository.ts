@@ -361,6 +361,7 @@ class PortalRepository {
         this.firestoreClient = new Firestore({
           projectId: env.gcpProjectId || undefined,
           databaseId: env.firestoreDatabaseId || '(default)',
+          ignoreUndefinedProperties: true,
         });
 
         const settingsSnap = await this.firestoreClient.collection('system_settings').doc('global').get();
