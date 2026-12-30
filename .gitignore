@@ -1,0 +1,9 @@
+# Secretos locales y archivos temporales — NUNCA subir a Git
+.deploy_secrets.local.json
+app/.env
+app/server/data/
+app/server/uploads/
+app/node_modules/
+app/server/dist/
+app/client/dist/
+*.log

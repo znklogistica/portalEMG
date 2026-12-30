@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Politica deny-all para acceso directo desde clientes web/movil.
+// Todo almacenamiento y descarga ocurre exclusivamente desde el backend en Cloud Run.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
